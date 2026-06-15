@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOUK LUXE | Premium Moroccan Products</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-black: #0a0a0a;
+            --secondary-black: #1a1a1a;
+            --warm-gold: #d4af37;
+            --light-gold: #f3e5ab;
+            --white: #ffffff;
+            --off-white: #f5f5f5;
+            --text-gray: #cccccc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--primary-black);
+            color: var(--off-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Scroll Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, transform;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid transparent;
+        }
+
+        nav.scrolled {
+            padding: 15px 5%;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--warm-gold);
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .btn-primary {
+            background-color: var(--warm-gold);
+            color: var(--primary-black);
+            padding: 12px 28px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 2px solid var(--warm-gold);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--warm-gold);
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(10, 10, 10, 0.7), rgba(10, 10, 10, 0.8)), url('https://images.unsplash.com/photo-1539020140153-e479b8c22e70?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            padding: 0 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            color: var(--warm-gold);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            margin-bottom: 40px;
+        }
+
+        /* Featured Products */
+        #featured {
+            padding: 100px 5%;
+            background-color: var(--secondary-black);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--warm-gold);
+            margin-bottom: 60px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            perspective: 1000px; /* Required for 3D children */
+        }
+
+        /* 3D Card Styling */
+        .product-card {
+            background-color: var(--primary-black);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            transform-style: preserve-3d; /* Key for 3D effect inside */
+            transition: border-color 0.4s ease, box-shadow 0.4s ease;
+            will-change: transform;
+            /* transform is handled by JS for the tilt */
+        }
+
+        .product-card:hover {
+            border-color: var(--warm-gold);
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.15);
+        }
+
+        /* Make inner elements pop out in 3D */
+        .product-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            margin-bottom: 20px;
+            filter: grayscale(10%);
+            transition: filter 0.4s ease;
+            transform: translateZ(40px); /* 3D Pop */
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .product-card:hover .product-img {
+            filter: grayscale(0%);
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 10px;
+            color: var(--white);
+            transform: translateZ(30px); /* 3D Pop */
+        }
+
+        .product-price {
+            color: var(--warm-gold);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            transform: translateZ(25px); /* 3D Pop */
+        }
+
+        .btn-add {
+            background: transparent;
+            color: var(--white);
+            border: 1px solid var(--warm-gold);
+            padding: 10px 20px;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            transform: translateZ(20px); /* 3D Pop */
+        }
+
+        .btn-add:hover {
+            background: var(--warm-gold);
+            color: var(--primary-black);
+        }
+
+        /* About Section */
+        #about {
+            padding: 100px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 60px;
+            background-color: var(--primary-black);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            color: var(--warm-gold);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--text-gray);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .about-img {
+            flex: 1;
+            height: 400px;
+            background: url('https://images.unsplash.com/photo-1542129297-8d2a6a61b9a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80') no-repeat center center/cover;
+            border: 2px solid var(--warm-gold);
+            box-shadow: 15px 15px 0px rgba(212, 175, 55, 0.2);
+            transition: transform 0.5s ease;
+        }
+
+        .about-img:hover {
+            transform: translate(-10px, -10px);
+            box-shadow: 25px 25px 0px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Testimonials */
+        #testimonials {
+            padding: 100px 5%;
+            background-color: var(--secondary-black);
+            text-align: center;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background-color: var(--primary-black);
+            padding: 40px 30px;
+            border-top: 3px solid var(--warm-gold);
+            transition: transform 0.4s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .stars {
+            color: var(--warm-gold);
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .quote {
+            font-style: italic;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+
+        .author {
+            font-family: 'Playfair Display', serif;
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #050505;
+            padding: 60px 5% 30px;
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .footer-content {
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            color: var(--warm-gold);
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 20px;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #25D366;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+        }
+
+        .copyright {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            #about { flex-direction: column; }
+            .about-img { width: 100%; height: 300px; }
+            nav { padding: 15px 5%; }
+            .logo { font-size: 22px; }
+            .btn-primary { padding: 8px 16px; font-size: 12px; }
+            .product-card { transform: none !important; } /* Disable 3D tilt on mobile for better UX */
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <a href="#" class="logo">SOUK LUXE</a>
+        <a href="#featured" class="btn-primary">Shop Now</a>
+    </nav>
+
+    <section id="hero">
+        <div class="hero-content reveal">
+            <h1>Authentic Moroccan Elegance</h1>
+            <p>Discover our curated collection of premium artisanal treasures. Handcrafted with passion, delivered to your door with luxury.</p>
+            <a href="#featured" class="btn-primary" style="padding: 15px 35px; font-size: 16px;">Explore Collection</a>
+        </div>
+    </section>
+
+    <section id="featured">
+        <h2 class="section-title reveal">Featured Treasures</h2>
+        <div class="product-grid">
+            <!-- Product 1 -->
+            <div class="product-card reveal" style="transition-delay: 100ms;">
+                <img src="https://images.unsplash.com/photo-1526947425960-945c6e72858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Argan Oil" class="product-img">
+                <h3 class="product-name">Pure Liquid Gold Argan Oil</h3>
+                <p class="product-price">450 MAD</p>
+                <button class="btn-add" onclick="addToCart('Pure Liquid Gold Argan Oil', 450)">Add to Cart</button>
+            </div>
+            <!-- Product 2 -->
+            <div class="product-card reveal" style="transition-delay: 200ms;">
+                <img src="https://images.unsplash.com/photo-1600166898405-da9535204843?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Berber Rug" class="product-img">
+                <h3 class="product-name">Atlas Hand-woven Berber Rug</h3>
+                <p class="product-price">3,200 MAD</p>
+                <button class="btn-add" onclick="addToCart('Atlas Hand-woven Berber Rug', 3200)">Add to Cart</button>
+            </div>
+            <!-- Product 3 -->
+            <div class="product-card reveal" style="transition-delay: 300ms;">
+                <img src="https://images.unsplash.com/photo-1544457070-4cd773b4d71e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Leather Pouf" class="product-img">
+                <h3 class="product-name">Artisan Medina Leather Pouf</h3>
+                <p class="product-price">850 MAD</p>
+                <button class="btn-add" onclick="addToCart('Artisan Medina Leather Pouf', 850)">Add to Cart</button>
+            </div>
+            <!-- Product 4 -->
+            <div class="product-card reveal" style="transition-delay: 100ms;">
+                <img src="https://images.unsplash.com/photo-1596647864459-7b3bb20f5c18?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Saffron" class="product-img">
+                <h3 class="product-name">Taliouine Premium Saffron</h3>
+                <p class="product-price">600 MAD</p>
+                <button class="btn-add" onclick="addToCart('Taliouine Premium Saffron', 600)">Add to Cart</button>
+            </div>
+            <!-- Product 5 -->
+            <div class="product-card reveal" style="transition-delay: 200ms;">
+                <img src="https://images.unsplash.com/photo-1577900232427-18219f91c574?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Teapot" class="product-img">
+                <h3 class="product-name">Engraved Brass Teapot</h3>
+                <p class="product-price">950 MAD</p>
+                <button class="btn-add" onclick="addToCart('Engraved Brass Teapot', 950)">Add to Cart</button>
+            </div>
+            <!-- Product 6 -->
+            <div class="product-card reveal" style="transition-delay: 300ms;">
+                <img src="https://images.unsplash.com/photo-1615397323204-6202970da6d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Rose Water" class="product-img">
+                <h3 class="product-name">Kelaat M'Gouna Rose Water Mist</h3>
+                <p class="product-price">200 MAD</p>
+                <button class="btn-add" onclick="addToCart('Kelaat MGouna Rose Water Mist', 200)">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="about-img reveal"></div>
+        <div class="about-text reveal">
+            <h2>The Essence of Morocco</h2>
+            <p>At SOUK LUXE, we bridge the gap between ancient Moroccan craftsmanship and modern luxury. We travel deep into the Atlas Mountains and the winding alleys of historic medinas to source only the finest creations.</p>
+            <p>Every piece in our collection tells a story of heritage, meticulously crafted by master artisans whose skills have been passed down through generations. Experience the authentic warmth, colors, and textures of Morocco, elevated for the discerning collector.</p>
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <h2 class="section-title reveal">Client Experiences</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card reveal" style="transition-delay: 100ms;">
+                <div class="stars">★★★★★</div>
+                <p class="quote">"The Berber rug completely transformed my living room. The quality is exceptional, and you can truly feel the history woven into it."</p>
+                <p class="author">- Youssef B.</p>
+            </div>
+            <div class="testimonial-card reveal" style="transition-delay: 200ms;">
+                <div class="stars">★★★★★</div>
+                <p class="quote">"I've tried many argan oils, but SOUK LUXE's elixir is unmatched. Pure, rich, and beautifully packaged. A true luxury experience."</p>
+                <p class="author">- Sophia L.</p>
+            </div>
+            <div class="testimonial-card reveal" style="transition-delay: 300ms;">
+                <div class="stars">★★★★★</div>
+                <p class="quote">"Fast shipping and impeccable customer service. The brass teapot I ordered is a stunning centerpiece. Highly recommended."</p>
+                <p class="author">- Amine T.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="reveal">
+        <div class="footer-content">
+            <a href="#" class="footer-logo">SOUK LUXE</a>
+            <p style="color: var(--text-gray); margin-bottom: 20px;">Premium Moroccan Craftsmanship Delivered Globally.</p>
+            
+            <a href="https://wa.me/212600000000" class="whatsapp-btn" target="_blank">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-5.824 4.74-10.563 10.581-10.563 5.824 0 10.564 4.741 10.564 10.564 0 5.824-4.74 10.564-10.564 10.564z"/>
+                </svg>
+                Contact us on WhatsApp
+            </a>
+        </div>
+        <p class="copyright">&copy; 2026 SOUK LUXE. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Sticky Navbar Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Add to Cart Functionality
+        function addToCart(productName, price) {
+            alert(`Added to cart: ${productName} - ${price} MAD.
+Thank you for shopping at SOUK LUXE!`);
+        }
+
+        // Scroll Reveal Animations using Intersection Observer
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                threshold: 0.15,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // Optional: Unobserve after revealing to animate only once
+                        // observer.unobserve(entry.target); 
+                    } else {
+                        // Remove this line if you only want the animation to trigger once
+                        entry.target.classList.remove('active'); 
+                    }
+                });
+            }, observerOptions);
+
+            const revealElements = document.querySelectorAll('.reveal');
+            revealElements.forEach((el) => observer.observe(el));
+        });
+
+        // 3D Card Hover Effect
+        const cards = document.querySelectorAll('.product-card');
+        
+        cards.forEach(card => {
+            // Only apply 3D effect on desktop to preserve mobile performance/UX
+            if (window.matchMedia("(min-width: 768px)").matches) {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    
+                    // Calculate rotation (max 15 degrees)
+                    const rotateX = ((y - centerY) / centerY) * -15; 
+                    const rotateY = ((x - centerX) / centerX) * 15;
+                    
+                    // Apply the transformation
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                    card.style.transition = 'transform 0.1s ease'; // Fast transition for smooth tracking
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    // Reset on mouse leave
+                    card.style.transform = `perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)`;
+                    card.style.transition = 'transform 0.5s ease'; // Smooth reset transition
+                });
+                
+                card.addEventListener('mouseenter', () => {
+                    card.style.transition = 'transform 0.1s ease';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
